@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="NodeForge/NodeForge.vcxproj" Id="5a7f56c1-d612-443e-8855-44593052c9e6" />
+</Solution>
