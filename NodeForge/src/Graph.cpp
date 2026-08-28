@@ -1,18 +1,16 @@
 #include "../include/Graph.h"
 
-void Graph::addNode(std::unique_ptr<Node> node)
+Node& Graph::addNode(node_factory::NodeType type)
 {
-	nodes.push_back(std::move(node));
+    auto node = node_factory::createNode(type);
+
+    Node& node_ref = *node;
+
+    nodes.push_back(std::move(node));
+
+    return node_ref;
 }
 void Graph::addConnection(const Connection& connection)
 {
 	connections.push_back(connection);
-}
-const std::vector<std::unique_ptr<Node>>& Graph::getNodes() const
-{
-	return nodes;
-}
-const std::vector<Connection>& Graph::getConnections() const
-{
-	return connections;
 }

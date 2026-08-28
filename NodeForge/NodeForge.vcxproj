@@ -169,6 +169,7 @@
     <ClInclude Include="include\Network.h" />
     <ClInclude Include="include\NodeFactory.h" />
     <ClInclude Include="include\graphics\Renderer.h" />
+    <ClInclude Include="include\RandomGenerator.h" />
     <ClInclude Include="include\Utils.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

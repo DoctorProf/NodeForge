@@ -34,3 +34,67 @@ std::unique_ptr<Node> node_factory::createNode(NodeType type)
         );
     }
 }
+
+node_factory::NodeType node_factory::getTypeToIndex(int index)
+{
+    switch (index)
+    {
+    case 0:
+        return NodeType::SOURCE;
+
+    case 1:
+        return NodeType::NOT;
+
+    case 2:
+        return NodeType::AND;
+
+    case 3:
+        return NodeType::OR;
+
+    case 4:
+        return NodeType::NAND;
+
+    case 5:
+        return NodeType::NOR;
+
+    case 6:
+        return NodeType::XOR;
+
+    case 7:
+        return NodeType::XNOR;
+    }
+
+    throw std::out_of_range("Invalid node type index");
+}
+
+std::string node_factory::getNodeTypeName(NodeType type)
+{
+    switch (type)
+    {
+    case NodeType::SOURCE:
+        return "SOURCE";
+
+    case NodeType::NOT:
+        return "NOT";
+
+    case NodeType::AND:
+        return "AND";
+
+    case NodeType::OR:
+        return "OR";
+
+    case NodeType::NAND:
+        return "NAND";
+
+    case NodeType::NOR:
+        return "NOR";
+
+    case NodeType::XOR:
+        return "XOR";
+
+    case NodeType::XNOR:
+        return "XNOR";
+    }
+
+    return "UNKNOWN";
+}

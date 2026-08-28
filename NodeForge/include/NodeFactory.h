@@ -30,4 +30,7 @@ namespace node_factory
 
     std::unique_ptr<Node> createNode(NodeType type);
 
+    NodeType getTypeToIndex(int index);
+
+    std::string getNodeTypeName(NodeType type);
 }

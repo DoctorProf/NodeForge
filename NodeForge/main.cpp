@@ -1,16 +1,18 @@
 ﻿#include "include/graphics/Renderer.h"
 #include "include/Utils.h"
+#include "include/RandomGenerator.h"
+#include "include/Graph.h"
 
-
-void calcIndex(int& index, int direction, int max) 
+void calcIndex(int& index, int direction, int max)
 {
     index += direction;
 
-    if (index >= max) 
+    if (index >= max)
     {
         index = 0;
     }
-    if (index < 0) 
+
+    if (index < 0)
     {
         index = max - 1;
     }
@@ -46,7 +48,11 @@ int main()
         window
     );
 
+    Graph graph;
+
     int index = 0;
+    bool select = false;
+    int select_id = -1;
 
     while (window.isOpen())
     {
@@ -61,16 +67,106 @@ int main()
             const auto* key_event =
                 event->getIf<sf::Event::KeyPressed>();
 
-            if (!key_event)
-                continue;
+            if (key_event)
+            {
+                if (key_event->code ==
+                    sf::Keyboard::Key::Left)
+                {
+                    calcIndex(index, -1, 8);
+                }
+                else if (key_event->code ==
+                    sf::Keyboard::Key::Right)
+                {
+                    calcIndex(index, 1, 8);
+                }
+                else if (key_event->code ==
+                    sf::Keyboard::Key::C)
+                {
+                    renderer.clearGates();
+                }
 
-            if (key_event->code == sf::Keyboard::Key::Left)
-            {
-                calcIndex(index, -1, 8);
+                continue;
             }
-            else if (key_event->code == sf::Keyboard::Key::Right)
+
+            const auto* mouse_pressed =
+                event->getIf<
+                sf::Event::MouseButtonPressed>();
+
+            if (mouse_pressed)
             {
-                calcIndex(index, 1, 8);
+                if (mouse_pressed->button ==
+                    sf::Mouse::Button::Left)
+                {
+                    node_factory::NodeType type =
+                        node_factory::getTypeToIndex(index);
+
+                    Node& node =
+                        graph.addNode(type);
+
+                    renderer.addGate(
+                        RandomGenerator::get(
+                            0,
+                            10000
+                        ),
+                        type,
+                        sf::Vector2f(
+                            mouse_pressed->position
+                        ),
+                        50.0f,
+                        80.0f,
+                        &node
+                    );
+                }
+                else if (mouse_pressed->button ==
+                    sf::Mouse::Button::Right)
+                {
+                    Gate* gate =
+                        renderer.findGate(
+                            sf::Vector2f(
+                                mouse_pressed->position
+                            )
+                        );
+
+                    if (gate)
+                    {
+                        select = true;
+                        select_id = gate->getId();
+                    }
+                }
+
+                continue;
+            }
+
+            const auto* mouse_released =
+                event->getIf<
+                sf::Event::MouseButtonReleased>();
+
+            if (mouse_released)
+            {
+                if (mouse_released->button ==
+                    sf::Mouse::Button::Right)
+                {
+                    select = false;
+                    select_id = -1;
+                }
+
+                continue;
+            }
+        }
+
+        if (select)
+        {
+            Gate* gate =
+                renderer.findGate(select_id);
+
+            if (gate)
+            {
+                sf::Vector2i mouse_pos =
+                    sf::Mouse::getPosition(window);
+
+                gate->setPosition(
+                    sf::Vector2f(mouse_pos)
+                );
             }
         }
 
@@ -86,7 +182,10 @@ int main()
             sf::Color::Black
         );
 
-        renderer.updateWindow(index);
+        renderer.updateWindow(
+            index,
+            select_id
+        );
 
         window.display();
     }
